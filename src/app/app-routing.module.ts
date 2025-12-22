@@ -11,6 +11,8 @@ import { AuthGuard } from './services/auth-guard';
 import { AdminUsuariosComponent } from './content/admin-usuarios/admin-usuarios.component';
 import { CatalogosComponent } from './content/catalogos/catalogos.component';
 import { AccesoDenegadoComponent } from './content/acceso-denegado/acceso-denegado.component';
+import { RegistroEmpleadoComponent } from './content/registro-empleado/registro-empleado.component';
+
 const routes: Routes = [
   {
     path: 'auth',
@@ -70,6 +72,12 @@ const routes: Routes = [
       {
         path: 'admin-usuarios',
         component: AdminUsuariosComponent,
+        canActivate: [AuthGuard],
+        data: { rolesPermitidos: [1, 9999] },
+      },
+      {
+        path: 'registro-empleado',
+        component: RegistroEmpleadoComponent,
         canActivate: [AuthGuard],
         data: { rolesPermitidos: [1, 9999] },
       },

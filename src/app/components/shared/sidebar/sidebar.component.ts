@@ -71,6 +71,13 @@ export class SidebarComponent implements OnInit {
       link: '/admin-usuarios',
       rol: [1,9999],
     },
+    {
+      id: 'registro-empleado',
+      label: 'Registro de empleados',
+      icon: 'fas fa-user-plus',
+      link: '/registro-empleado',
+      rol: [1,9999],
+    },
   ];
   menuUsuario:any = []
   ngOnInit(): void {

@@ -24,6 +24,7 @@ import { AdminUsuariosComponent } from './content/admin-usuarios/admin-usuarios.
 import { CatalogosComponent } from './content/catalogos/catalogos.component';
 import { AccesoDenegadoComponent } from './content/acceso-denegado/acceso-denegado.component';
 import { AgGridModule } from 'ag-grid-angular';
+import { RegistroEmpleadoComponent } from './content/registro-empleado/registro-empleado.component';
 
 @NgModule({
   declarations: [
@@ -36,7 +37,8 @@ import { AgGridModule } from 'ag-grid-angular';
     UnitTestComponent,
     AdminUsuariosComponent,
     CatalogosComponent,
-    AccesoDenegadoComponent
+    AccesoDenegadoComponent,
+    RegistroEmpleadoComponent
   ],
   imports: [
     DataTablesModule,
