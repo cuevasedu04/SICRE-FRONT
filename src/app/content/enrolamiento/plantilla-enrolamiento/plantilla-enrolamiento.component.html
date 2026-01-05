@@ -1,0 +1,328 @@
+<!-- Vista Previa de Credencial -->
+<div [class.card]="!isPrintMode" [class.shadow-sm]="!isPrintMode">
+    <div class="card-header bg-white border-bottom" *ngIf="!isPrintMode">
+        <h6 class="mb-0 font-weight-bold">
+             <i class="fas fa-id-card text-muted"></i> Vista Previa de Credencial
+        </h6>
+    </div>
+    <div [class.card-body]="!isPrintMode">
+        <!-- Mensaje cuando no hay empleado seleccionado -->
+        <div *ngIf="!empleado" class="text-center py-5 text-muted">
+            <i class="fas fa-arrow-left fa-3x mb-3"></i>
+            <p>Seleccione un empleado de la lista para comenzar</p>
+        </div>
+
+        <!-- Vista de credencial cuando hay empleado -->
+        <div *ngIf="empleado" class="credencial-container">
+            
+            <!-- Toggle Frente/Reverso -->
+            <div class="text-center mb-3" *ngIf="!isPrintMode">
+                <div class="btn-group" role="group">
+                    <button type="button" 
+                            class="btn btn-outline-danger"
+                            [class.active]="vistaCredencial === 'frente'"
+                            (click)="vistaCredencial = 'frente'">
+                        <i class="fas fa-id-card mr-1"></i> Frente
+                    </button>
+                    <button type="button" 
+                            class="btn btn-outline-danger" 
+                            [class.active]="vistaCredencial === 'reverso'"
+                            (click)="vistaCredencial = 'reverso'">
+                        <i class="fas fa-address-card mr-1"></i> Reverso
+                    </button>
+                </div>
+            </div>
+
+            <!-- Plantilla de Credencial - FRENTE -->
+            <div *ngIf="vistaCredencial === 'frente'" class="credencial-preview mx-auto" 
+                 [class.print-mode]="isPrintMode"
+                 [style.width.px]="isPrintMode ? 400 : 480"
+                 style="border-radius: 15px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.15);">
+                
+                <!-- Header -->
+                <div class="header-section" style="background: linear-gradient(135deg, #5a1e1e 0%, #7d2828 50%, #5a1e1e 100%); color: white; padding: 20px; text-align: center; position: relative;">
+                    <div style="width: 80px; height: 80px; background: rgba(255,255,255,0.2); border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; border: 3px solid rgba(255,255,255,0.3);">
+                        <strong style="font-size: 1rem;">ANAM</strong>
+                    </div>
+                    <div style="font-size: 0.85rem; letter-spacing: 1px;">Gobierno de México</div>
+                    <strong style="font-size: 1.1rem; display: block; margin-top: 5px; letter-spacing: 0.5px;">CREDENCIAL DE IDENTIFICACIÓN</strong>
+                </div>
+                
+                <!-- Body -->
+                <div class="body-section" style="padding: 25px; background: #fff;">
+                    <div class="row">
+                        <!-- Foto -->
+                        <div class="col-4">
+                            <div class="foto-container" 
+                                 style="width: 130px; height: 160px; border: 3px dashed rgba(90, 30, 30, 0.3); background: #f8f9fa; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 8px; transition: all 0.3s;"
+                                 (click)="abrirCamara()">
+                                <img *ngIf="empleado.foto" 
+                                     [src]="empleado.foto" 
+                                     style="width: 100%; height: 100%; object-fit: cover; border-radius: 5px;">
+                                <div *ngIf="!empleado.foto" class="text-center text-muted">
+                                    <i class="fas fa-camera fa-3x mb-2" style="color: rgba(90, 30, 30, 0.3);"></i>
+                                    <p class="small mb-0" style="font-size: 0.7rem; color: rgba(90, 30, 30, 0.5);">Click para<br>capturar</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Datos del empleado -->
+                        <div class="col-8">
+                            <div style="padding-left: 15px;">
+                                <div class="nombre-empleado mb-1" style="color: #5a1e1e; font-weight: bold; font-size: 1.1rem;">
+                                    <ng-container *ngIf="isPrintMode">
+                                        <div class="font-weight-bold">{{ empleado.nombre }}</div>
+                                        <div class="font-weight-bold">{{ empleado.paterno }}</div>
+                                        <div class="font-weight-bold">{{ empleado.materno }}</div>
+                                    </ng-container>
+                                    <ng-container *ngIf="!isPrintMode">
+                                        <input type="text" [disabled]="!editable" class="editable-input font-weight-bold d-block" [(ngModel)]="empleado.nombre" placeholder="Nombre">
+                                        <input type="text" [disabled]="!editable" class="editable-input font-weight-bold d-block" [(ngModel)]="empleado.paterno" placeholder="Paterno">
+                                        <input type="text" [disabled]="!editable" class="editable-input font-weight-bold d-block" [(ngModel)]="empleado.materno" placeholder="Materno">
+                                    </ng-container>
+                                </div>
+                                <div class="puesto-box" style="background: rgba(90, 30, 30, 0.05); padding: 8px; border-radius: 5px; margin-top: 10px;">
+                                    <ng-container *ngIf="isPrintMode">
+                                        <div style="color: #5a1e1e; font-weight: 600; font-size: 0.85rem;">{{ empleado.puesto }}</div>
+                                        <div class="text-muted" style="font-size: 0.75rem;">{{ empleado.adscripcion }}</div>
+                                    </ng-container>
+                                    <ng-container *ngIf="!isPrintMode">
+                                        <input type="text" [disabled]="!editable" class="editable-input d-block" style="color: #5a1e1e; font-weight: 600; font-size: 0.85rem;" [(ngModel)]="empleado.puesto" placeholder="Puesto">
+                                        <input type="text" [disabled]="!editable" class="editable-input d-block text-muted" style="font-size: 0.75rem;" [(ngModel)]="empleado.adscripcion" placeholder="Adscripción">
+                                    </ng-container>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Información Adicional -->
+                    <div class="mt-3" style="background: #f8f9fa; padding: 12px; border-radius: 8px;">
+                        <div class="row text-center">
+                            <div class="col-6 border-end">
+                                <small class="d-block text-muted" style="font-size: 0.7rem;">No. Empleado</small>
+                                <input type="text" [disabled]="!editable" class="editable-input text-center" style="color: #5a1e1e; font-size: 1.1rem; font-weight: bold;" [(ngModel)]="empleado.num_empleado" placeholder="Num Empleado">
+                            </div>
+                            <div class="col-6">
+                                <small class="d-block text-muted" style="font-size: 0.7rem;">RFC</small>
+                                <input type="text" [disabled]="!editable" class="editable-input text-center" style="color: #5a1e1e; font-size: 0.95rem; font-weight: bold;" [(ngModel)]="empleado.rfc" placeholder="RFC">
+                            </div>
+                        </div>
+                        <div class="row text-center mt-2 pt-2" style="border-top: 1px solid #dee2e6;">
+                            <div class="col-12">
+                                <small class="d-block text-muted" style="font-size: 0.7rem;">Tipo de Sangre</small>
+                                <strong style="color: #dc3545; font-size: 1.2rem;">{{ empleado.tipoSangre || 'O+' }}</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Firma del Titular -->
+                    <div class="mt-3">
+                        <small class="d-block text-center text-muted mb-2" style="font-size: 0.75rem; font-weight: 600;">Firma del Titular</small>
+                        <div class="firma-container" 
+                             style="height: 70px; border: 3px dashed rgba(90, 30, 30, 0.3); background: #f8f9fa; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 8px; transition: all 0.3s;"
+                             (click)="abrirFirma()">
+                            <img *ngIf="empleado.firma" 
+                                 [src]="empleado.firma" 
+                                 style="max-height: 55px; max-width: 90%;">
+                            <div *ngIf="!empleado.firma" class="text-muted text-center">
+                                <i class="fas fa-signature mr-1" style="color: rgba(90, 30, 30, 0.3);"></i> 
+                                <small style="font-size: 0.75rem; color: rgba(90, 30, 30, 0.5);">Click para firmar</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Plantilla de Credencial - REVERSO -->
+            <div *ngIf="vistaCredencial === 'reverso'" class="credencial-preview mx-auto" 
+                 [class.print-mode]="isPrintMode"
+                 [style.width.px]="isPrintMode ? 400 : 480"
+                 style="border-radius: 15px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.15);">
+                
+                <!-- Header -->
+                <div class="header-section" style="background: linear-gradient(135deg, #5a1e1e 0%, #7d2828 50%, #5a1e1e 100%); color: white; padding: 15px; text-align: center;">
+                    <strong style="font-size: 1.2rem;">INFORMACIÓN ADICIONAL</strong>
+                </div>
+                
+                <!-- Body -->
+                <div class="body-section" style="padding: 25px; background: #fff; min-height: 400px;">
+                    <div class="mb-4">
+                        <h6 style="color: #5a1e1e; border-bottom: 2px solid #5a1e1e; padding-bottom: 8px; margin-bottom: 15px;">
+                            Datos Personales
+                        </h6>
+                        <div class="row mb-2">
+                            <div class="col-5"><small class="text-muted">CURP:</small></div>
+                            <div class="col-7"><input type="text" [disabled]="!editable" class="editable-input font-weight-bold" [(ngModel)]="empleado.curp" placeholder="CURP"></div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-5"><small class="text-muted">RFC:</small></div>
+                            <div class="col-7"><input type="text" [disabled]="!editable" class="editable-input font-weight-bold" [(ngModel)]="empleado.rfc" placeholder="RFC"></div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-5"><small class="text-muted">Tipo de Sangre:</small></div>
+                            <div class="col-7"><small class="font-weight-bold text-danger">{{ empleado.tipoSangre || 'O+' }}</small></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 style="color: #5a1e1e; border-bottom: 2px solid #5a1e1e; padding-bottom: 8px; margin-bottom: 15px;">
+                            Datos Laborales
+                        </h6>
+                        <div class="row mb-2">
+                            <div class="col-5"><small class="text-muted">Puesto:</small></div>
+                            <div class="col-7"><input type="text" [disabled]="!editable" class="editable-input font-weight-bold" [(ngModel)]="empleado.puesto" placeholder="Puesto"></div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-5"><small class="text-muted">Unidad:</small></div>
+                            <div class="col-7"><input type="text" [disabled]="!editable" class="editable-input font-weight-bold" [(ngModel)]="empleado.adscripcion" placeholder="Adscripción"></div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-5"><small class="text-muted">No. Empleado:</small></div>
+                            <div class="col-7"><input type="text" [disabled]="!editable" class="editable-input font-weight-bold" [(ngModel)]="empleado.num_empleado" placeholder="Num Empleado"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 p-3" style="background: rgba(90, 30, 30, 0.05); border-radius: 8px; border-left: 4px solid #5a1e1e;">
+                        <div class="row">
+                            <div class="col-6">
+                                <small class="d-block text-muted" style="font-size: 0.7rem;">Vigencia Inicio</small>
+                                <input type="date" [disabled]="!editable" class="editable-input" style="color: #5a1e1e; font-weight: bold;" [(ngModel)]="empleado.inicio_vig">
+                            </div>
+                            <div class="col-6">
+                                <small class="d-block text-muted" style="font-size: 0.7rem;">Vigencia Fin</small>
+                                <input type="date" [disabled]="!editable" class="editable-input" style="color: #5a1e1e; font-weight: bold;" [(ngModel)]="empleado.fin_vig">
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <small class="d-block text-muted" style="font-size: 0.7rem;">Eladia</small>
+                                <input type="text" [disabled]="!editable" class="editable-input" style="color: #5a1e1e; font-weight: bold;" [(ngModel)]="empleado.eladia" placeholder="Eladia">
+                            </div>
+                        </div>
+                        <small class="d-block text-center text-muted mt-2" style="font-size: 0.7rem;">
+                            Esta credencial es propiedad del Gobierno Municipal<br>
+                            En caso de extravío favor de reportar<br>
+                            <strong class="text-dark">Tel: (000) 000-0000</strong>
+                        </small>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <small class="text-muted" style="font-size: 0.65rem;">
+                            Fecha de expedición: {{ fechaActual | date:'dd/MM/yyyy' }}
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estado del enrolamiento -->
+            <div class="mt-4" *ngIf="!isPrintMode">
+                <h6 class="font-weight-bold mb-3">Estado del Enrolamiento</h6>
+                <div class="list-group list-group-flush">
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>Datos Generales</span>
+                        <i class="fas fa-check-circle text-success"></i>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>Fotografía</span>
+                        <i *ngIf="empleado.foto" class="fas fa-check-circle text-success"></i>
+                        <i *ngIf="!empleado.foto" class="fas fa-times-circle text-danger"></i>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>Firma Digital</span>
+                        <i *ngIf="empleado.firma" class="fas fa-check-circle text-success"></i>
+                        <i *ngIf="!empleado.firma" class="fas fa-times-circle text-danger"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botón Guardar -->
+            <div class="mt-4" *ngIf="!isPrintMode">
+                <button class="btn btn-success btn-lg btn-block w-100" 
+                        (click)="guardarEnrolamiento()"
+                        [disabled]="!empleado.foto || !empleado.firma || guardando">
+                    <span *ngIf="!guardando">
+                        <i class="fas fa-save mr-2"></i> Terminar y Guardar
+                    </span>
+                    <span *ngIf="guardando">
+                        <i class="fas fa-spinner fa-spin mr-2"></i> Guardando...
+                    </span>
+                </button>
+                <small class="text-muted d-block text-center mt-2">
+                    Se requiere foto y firma para completar el enrolamiento
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modales -->
+<ng-template #modalCamara>
+    <div class="position-relative bg-dark text-center" style="min-height: 350px;">
+        
+        <video #videoElement autoplay class="w-100" style="max-height: 400px;" *ngIf="!fotoCapturada && stream"></video>
+        
+        <div *ngIf="!fotoCapturada && !stream" class="d-flex align-items-center justify-content-center text-white" style="height: 300px;">
+            <div>
+                <i class="fas fa-camera-retro fa-3x mb-3"></i>
+                <p>Cámara no detectada o externa.<br>Por favor suba el archivo.</p>
+            </div>
+        </div>
+
+        <canvas #canvasElement class="d-none"></canvas>
+        
+        <img *ngIf="fotoCapturada" [src]="fotoCapturada" class="img-fluid" style="max-height: 400px;">
+
+        <div class="mt-3 p-3 bg-light rounded-top">
+            
+            <div *ngIf="!fotoCapturada">
+                <button *ngIf="stream" class="btn btn-primary btn-circle btn-lg mx-2" (click)="capturarFoto()" title="Tomar foto con Webcam">
+                    <i class="fas fa-camera"></i>
+                </button>
+
+                <input type="file" #fileInput hidden accept="image/*" (change)="onArchivoSeleccionado($event)">
+                <button class="btn btn-secondary btn-lg mx-2" (click)="fileInput.click()" title="Subir foto de cámara externa">
+                    <i class="fas fa-upload"></i> Subir Foto
+                </button>
+            </div>
+            
+            <div *ngIf="fotoCapturada">
+                <button class="btn btn-warning mr-2" (click)="fotoCapturada = null; iniciarCamara()">
+                    <i class="fas fa-redo"></i> Repetir
+                </button>
+                <button class="btn btn-success" (click)="confirmarFoto()">
+                    <i class="fas fa-check"></i> Aceptar
+                </button>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #modalFirma>
+    <div class="text-center py-4">
+        
+        <div class="border d-inline-block bg-white shadow-sm position-relative" 
+             style="width: 400px; height: 200px; border: 2px dashed #ccc !important; touch-action: none;">
+            
+            <canvas #firmaCanvas
+                (mousedown)="startDrawing($event)"
+                (mousemove)="moveDrawing($event)"
+                (mouseup)="stopDrawing()"
+                (mouseleave)="stopDrawing()"
+                (touchstart)="startDrawing($event)"
+                (touchmove)="moveDrawing($event)"
+                (touchend)="stopDrawing()"
+                style="width: 100%; height: 100%; cursor: crosshair;">
+            </canvas>
+            
+            <small class="text-muted position-absolute" style="bottom: 5px; left: 0; right: 0; pointer-events: none;">
+                Firme dentro del recuadro
+            </small>
+        </div>
+
+        <div class="mt-3">
+            <button class="btn btn-outline-danger btn-sm mr-2" (click)="limpiarFirma()">
+                <i class="fas fa-eraser"></i> Limpiar
+            </button>
+        </div>
+    </div>
+</ng-template>

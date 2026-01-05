@@ -3,15 +3,14 @@ import { RouterModule, Routes } from '@angular/router';
 import { GeneralComponent } from './layouts/general/general.component';
 import { DashboardComponent } from './content/dashboard/dashboard.component';
 import { UxDesignComponent } from './content/ux-design/ux-design.component';
-import { RegistroAsuntoComponent } from './content/registro-asunto/registro-asunto.component';
 import { BusquedaAvanzadaComponent } from './content/busqueda-avanzada/busqueda-avanzada.component';
 import { ReportesComponent } from './content/reportes/reportes.component';
 import { UnitTestComponent } from './content/unit-test/unit-test.component';
 import { AuthGuard } from './services/auth-guard';
-import { AdminUsuariosComponent } from './content/admin-usuarios/admin-usuarios.component';
-import { CatalogosComponent } from './content/catalogos/catalogos.component';
 import { AccesoDenegadoComponent } from './content/acceso-denegado/acceso-denegado.component';
 import { RegistroEmpleadoComponent } from './content/registro-empleado/registro-empleado.component';
+import { EnrolamientoComponent } from './content/enrolamiento/enrolamiento.component';
+import { CredencializacionComponent } from './content/credencializacion/credencializacion.component';
 
 const routes: Routes = [
   {
@@ -24,32 +23,9 @@ const routes: Routes = [
     component: GeneralComponent,
     canActivate: [AuthGuard],
     children: [
-      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-      { path: 'dashboard', component: DashboardComponent },
-
-      {
-        path: 'registro-asunto',
-        component: RegistroAsuntoComponent,
-        canActivate: [AuthGuard],
-        data: { rolesPermitidos: [1, 2, 9999] },
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' 
       },
-      {
-        path: 'consultar-asuntos',
-        loadChildren: () =>
-          import('./content/asuntos-layout/asuntos-layout.module').then(
-            (m) => m.AsuntosLayoutModule
-          ),
-        canActivate: [AuthGuard],
-        data: { rolesPermitidos: [1, 2, 9999] },
-      },
-      {
-        path: 'consultar-turnados',
-        loadChildren: () =>
-          import('./content/turnados-layout/turnados-layout.module').then(
-            (m) => m.TurnadosLayoutModule
-          ),
-        canActivate: [AuthGuard],
-        data: { rolesPermitidos: [1, 2, 3, 4, 9999] },
+      { path: 'dashboard', component: DashboardComponent 
       },
       {
         path: 'busqueda-avanzada',
@@ -64,22 +40,22 @@ const routes: Routes = [
         data: { rolesPermitidos: [1, 2, 3, 9999] },
       },
       {
-        path: 'catalogos',
-        component: CatalogosComponent,
-        canActivate: [AuthGuard],
-        data: { rolesPermitidos: [1, 9999] },
-      },
-      {
-        path: 'admin-usuarios',
-        component: AdminUsuariosComponent,
-        canActivate: [AuthGuard],
-        data: { rolesPermitidos: [1, 9999] },
-      },
-      {
         path: 'registro-empleado',
         component: RegistroEmpleadoComponent,
         canActivate: [AuthGuard],
         data: { rolesPermitidos: [1, 9999] },
+      },
+      {
+        path: 'enrolamiento',
+        component: EnrolamientoComponent,
+        canActivate: [AuthGuard],
+        data: { rolesPermitidos: [1, 2, 3, 4, 9999] },
+      },
+      {
+        path: 'credencializacion',
+        component: CredencializacionComponent,
+        canActivate: [AuthGuard],
+        data: { rolesPermitidos: [1, 2, 3, 9999] },
       },
       {
         path: 'test',

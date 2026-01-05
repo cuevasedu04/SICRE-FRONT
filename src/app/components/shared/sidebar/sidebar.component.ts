@@ -1,8 +1,6 @@
 import { AfterViewInit, Component, inject, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { SidebarService } from '../../../services/sidebar-service.service';
 import { Router } from '@angular/router';
-import { TipoToast } from '../../../../api/entidades/enumeraciones';
 import { UtilsService } from '../../../services/utils.service';
 import { SessionService } from '../../../services/session.service';
 
@@ -13,7 +11,6 @@ import { SessionService } from '../../../services/session.service';
   styleUrl: './sidebar.component.scss',
 })
 export class SidebarComponent implements OnInit {
- // Inyección moderna (limpia y sin constructor)
   usuario:any = null;
   constructor(
     private router: Router,
@@ -23,25 +20,18 @@ export class SidebarComponent implements OnInit {
   ){}
   menuItems = [
     {
-      id: 'registro',
-      label: 'Registro de asuntos',
-      icon: 'fas fa-plus',
-      link: '/registro-asunto',
-      rol: [1,2,9999],
-    },
-    {
-      id: 'consultarAsuntos',
-      label: 'Asuntos registrados',
-      icon: 'fas fa-search',
-      link: '/consultar-asuntos',
-      rol: [1,2,9999],
-    },
-    {
-      id: 'consultarTurnados',
-      label: 'Asuntos turnados',
-      icon: 'fas fa-share',
-      link: '/consultar-turnados',
+      id: 'enrolamiento',
+      label: 'Enrolamiento',      
+      icon: 'fas fa-user-plus',
+      link: '/enrolamiento',
       rol: [1,2,3,4,9999],
+    },
+    {
+      id: 'credencializacion',
+      label: 'Credencialización',      
+      icon: 'fas fa-id-card',
+      link: '/credencializacion',
+      rol: [1,2,3,9999],
     },
     {
       id: 'busquedaAvanzada',
@@ -57,27 +47,8 @@ export class SidebarComponent implements OnInit {
       link: '/reportes',
       rol: [1,2,3,9999],
     },
-    {
-      id: 'catalogos',
-      label: 'Catálogos',
-      icon: 'fas fa-cogs',
-      link: '/catalogos',
-      rol: [1,9999],
-    },
-    {
-      id: 'admin-usuarios',
-      label: 'Administración de usuarios',
-      icon: 'fas fa-users-cog',
-      link: '/admin-usuarios',
-      rol: [1,9999],
-    },
-    {
-      id: 'registro-empleado',
-      label: 'Registro de empleados',
-      icon: 'fas fa-user-plus',
-      link: '/registro-empleado',
-      rol: [1,9999],
-    },
+
+
   ];
   menuUsuario:any = []
   ngOnInit(): void {

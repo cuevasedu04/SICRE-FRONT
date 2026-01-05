@@ -8,7 +8,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from './components/shared/shared.module';
 import { CuentaModule } from './content/cuenta/cuenta.module';
 import { LayoutsModule } from './layouts/layouts.module';
-import { RegistroAsuntoComponent } from './content/registro-asunto/registro-asunto.component';
 import { BusquedaAvanzadaComponent } from './content/busqueda-avanzada/busqueda-avanzada.component';
 import { ReportesComponent } from './content/reportes/reportes.component';
 import { UnitTestComponent } from './content/unit-test/unit-test.component';
@@ -20,25 +19,28 @@ import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { LoaderInterceptor } from './components/shared/interceptors/loader.interceptor';
 import { TokenInterceptor } from './components/shared/interceptors/token.interceptor';
 import { DataTablesModule } from 'angular-datatables';
-import { AdminUsuariosComponent } from './content/admin-usuarios/admin-usuarios.component';
-import { CatalogosComponent } from './content/catalogos/catalogos.component';
 import { AccesoDenegadoComponent } from './content/acceso-denegado/acceso-denegado.component';
 import { AgGridModule } from 'ag-grid-angular';
 import { RegistroEmpleadoComponent } from './content/registro-empleado/registro-empleado.component';
+import { EnrolamientoComponent } from './content/enrolamiento/enrolamiento.component';
+import { ConsultaEnrolamientoComponent } from './content/enrolamiento/consulta-enrolamiento/consulta-enrolamiento.component';
+import { PlantillaEnrolamientoComponent } from './content/enrolamiento/plantilla-enrolamiento/plantilla-enrolamiento.component';
+import { CredencializacionComponent } from './content/credencializacion/credencializacion.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     DashboardComponent,
     UxDesignComponent,
-    RegistroAsuntoComponent,
     BusquedaAvanzadaComponent,
     ReportesComponent,
     UnitTestComponent,
-    AdminUsuariosComponent,
-    CatalogosComponent,
     AccesoDenegadoComponent,
-    RegistroEmpleadoComponent
+    RegistroEmpleadoComponent,
+    EnrolamientoComponent,
+    ConsultaEnrolamientoComponent,
+    PlantillaEnrolamientoComponent,
+    CredencializacionComponent
   ],
   imports: [
     DataTablesModule,

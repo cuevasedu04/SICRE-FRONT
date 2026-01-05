@@ -24,7 +24,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/simoge_front",
+            "outputPath": "dist/sicre_front",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [

@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AdminUsuariosComponent } from './admin-usuarios.component';
+import { EnrolamientoComponent } from './enrolamiento.component';
 
-describe('AdminUsuariosComponent', () => {
-  let component: AdminUsuariosComponent;
-  let fixture: ComponentFixture<AdminUsuariosComponent>;
+describe('EnrolamientoComponent', () => {
+  let component: EnrolamientoComponent;
+  let fixture: ComponentFixture<EnrolamientoComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [AdminUsuariosComponent]
+      declarations: [EnrolamientoComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(AdminUsuariosComponent);
+    fixture = TestBed.createComponent(EnrolamientoComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

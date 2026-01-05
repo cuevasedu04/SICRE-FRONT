@@ -1,5 +1,5 @@
 import { Injectable, TemplateRef } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from './modal/modal.component';
 
 
@@ -15,7 +15,7 @@ export class ModalManagerService {
     showFooter?: boolean;
     width?: string;
     height?: string;
-  }) {
+  }): NgbModalRef {
     const modalRef = this.modalService.open(ModalComponent, {
       centered: true,
       backdrop: 'static',
@@ -52,6 +52,7 @@ export class ModalManagerService {
         modalRef.dismiss();
       });
     }
+    return modalRef;
   }
 
   private generateWindowClass(width?: string, height?: string): string {
@@ -64,4 +65,9 @@ export class ModalManagerService {
     // Elimina caracteres no válidos para nombres de clase (como %, px, etc.)
     return value.replace(/[^a-zA-Z0-9]/g, '-');
   }
+
+    closeModal() {
+    this.modalService.dismissAll();
+  }
+  
 }
