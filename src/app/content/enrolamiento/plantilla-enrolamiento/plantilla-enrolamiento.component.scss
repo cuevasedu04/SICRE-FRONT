@@ -8,6 +8,66 @@
     }
 }
 
+// ========== ESTILOS PARA CREDENCIAL CON IMAGEN DE FONDO ==========
+.credencial-frente,
+.credencial-reverso {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+    }
+}
+
+// Campos editables sobre la imagen
+.campo-credencial {
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed transparent;
+    width: 100%;
+    font-weight: bold;
+    font-size: 0.85rem;
+    padding: 2px 4px;
+    margin: 0;
+    transition: all 0.2s;
+    
+    &:hover:not(:disabled), &:focus {
+        border-bottom-color: rgba(255,255,255,0.5);
+        background: rgba(255,255,255,0.2);
+        outline: none;
+    }
+    
+    &:disabled {
+        opacity: 1;
+        cursor: default;
+    }
+    
+    &::placeholder {
+        color: rgba(255,255,255,0.5);
+        font-style: italic;
+    }
+    
+    &.text-right {
+        text-align: right;
+    }
+    
+    &.text-center {
+        text-align: center;
+    }
+}
+
+// Print mode para credenciales con imagen
+.credencial-frente.print-mode,
+.credencial-reverso.print-mode {
+    box-shadow: none !important;
+    
+    .campo-credencial {
+        border: none !important;
+        background: transparent !important;
+    }
+}
+
 .foto-container, .firma-container {
     cursor: pointer;
     transition: opacity 0.2s ease;

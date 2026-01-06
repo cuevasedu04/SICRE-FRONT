@@ -81,6 +81,21 @@ export class PlantillaEnrolamientoComponent implements AfterViewInit, OnChanges 
   }
 
   // ==========================================
+  // HELPER: Separar apellidos desde un solo input
+  // ==========================================
+  separarApellidos(valor: string) {
+    if (!this.empleado) return;
+    const partes = (valor || '').trim().split(/\s+/);
+    if (partes.length >= 2) {
+      this.empleado.paterno = partes[0];
+      this.empleado.materno = partes.slice(1).join(' ');
+    } else {
+      this.empleado.paterno = valor;
+      this.empleado.materno = '';
+    }
+  }
+
+  // ==========================================
   // LÓGICA DE FOTO (CÁMARA EXT. O WEBCAM)
   // ==========================================
   abrirCamara() {
@@ -300,7 +315,7 @@ guardarEnrolamiento() {
         this.enrolamientoApi.actualizarExpediente(id, payload).subscribe({
             next: (resp) => {
                 this.guardando = false;
-                this.utils.MuestrasToast(TipoToast.Success, 'Credencial actualizada correctamente');
+                this.utils.MuestrasToast(TipoToast.Success, 'Enrolamiento completado exitosamente');
                 this.enrolamientoCompletado.emit();
                 this.empleado = null;
             },
